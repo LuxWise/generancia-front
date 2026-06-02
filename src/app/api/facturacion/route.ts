@@ -1,6 +1,14 @@
 import { NextResponse } from "next/server";
-import { FACTURACION_MOCK } from "@/mocks/facturacion";
+
+const FACTURACION_API_URL = "https://n8n.lux-wise.com/webhook/facturacion";
 
 export async function GET() {
-  return NextResponse.json(FACTURACION_MOCK);
+  const res = await fetch(FACTURACION_API_URL, {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+    next: { revalidate: 30 },
+  });
+
+  const data = await res.json();
+  return NextResponse.json(data, { status: res.status });
 }

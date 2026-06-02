@@ -1,6 +1,8 @@
 export async function getFacturacionData() {
-  const { FACTURACION_MOCK } = await import("@/mocks/facturacion");
-  return FACTURACION_MOCK;
+  const res = await fetch("https://n8n.lux-wise.com/webhook/facturacion", {
+    next: { revalidate: 30 },
+  });
+  return res.json();
 }
 
 export async function getCotizacionData() {
